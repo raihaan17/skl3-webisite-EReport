@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KE Report — E-Report Modern</title>
+
+  <!-- Font & Icon -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="bg-shape" aria-hidden="true"></div>
+
+    <header class="header">
+      <div class="brand">KE <span class="accent">Report</span></div>
+      <nav>
+        <button id="btn-open-login" class="btn ghost">Masuk</button>
+      </nav>
+    </header>
+
+    <main class="container" id="main-container">
+      <section class="hero">
+        <h1>Selamat datang di <span class="accent">KE Report</span></h1>
+        <p>Lapor cepat, aman, dan mudah — pantau status laporan Anda secara real-time.</p>
+        <div class="hero-actions">
+          <button id="btn-get-started" class="btn primary">Buat Laporan</button>
+          <button id="btn-view-demo" class="btn outline">Lihat </button>
+        </div>
+      </section>
+
+      <section class="features" aria-label="Fitur">
+        <article class="card feature-card">
+          <div class="icon">📣</div>
+          <h3>Lapor Cepat</h3>
+          <p>Formulir sederhana untuk mengirim kejadian lengkap dengan foto.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="icon">🔒</div>
+          <h3>Aman & Terlacak</h3>
+          <p>Setiap laporan punya status — pantau dari dashboard.</p>
+        </article>
+        <article class="card feature-card">
+          <div class="icon">📊</div>
+          <h3>Statistik</h3>
+          <p>Grafik interaktif menampilkan ringkasan laporan.</p>
+        </article>
+      </section>
+
+      <section id="dashboard" class="dashboard hidden">
+        <div class="dash-top">
+          <h2>Dashboard</h2>
+          <div>
+            <span id="welcome-name">User</span>
+            <button id="btn-logout" class="btn ghost">Keluar</button>
+          </div>
+        </div>
+
+        <div class="dash-grid">
+          <div class="card stats-card">
+            <h4>Total Laporan</h4>
+            <div class="big" id="total-reports">0</div>
+          </div>
+          <div class="card stats-card">
+            <h4>Menunggu</h4>
+            <div class="big" id="pending-reports">0</div>
+          </div>
+          <div class="card stats-card">
+            <h4>Selesai</h4>
+            <div class="big" id="done-reports">0</div>
+          </div>
+        </div>
+
+        <div class="card report-form-card">
+          <h3>Buat Laporan Baru</h3>
+          <form id="report-form">
+            <div class="form-row">
+              <input type="text" id="report-title" placeholder="Judul laporan" required>
+            </div>
+            <div class="form-row">
+              <textarea id="report-desc" placeholder="Deskripsi singkat" rows="4" required></textarea>
+            </div>
+            <div class="form-row file-row">
+              <input type="file" id="report-image" accept="image/*">
+              <img id="img-preview" class="img-preview hidden" alt="preview">
+            </div>
+            <div class="form-row actions-row">
+              <button type="submit" class="btn primary">Kirim Laporan</button>
+              <button type="button" id="btn-clear-reports" class="btn ghost">Hapus Semua </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card reports-list-card">
+          <h3>Daftar Laporan</h3>
+          <ul id="reports-list" class="reports-list"></ul>
+        </div>
+
+        <div class="card chart-card">
+          <h3>Ringkasan</h3>
+          <canvas id="reportsChart" height="120"></canvas>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <small>© <span id="year"></span> KE Report </small>
+      </footer>
+    </main>
+
+    <div id="modal-login" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <button class="modal-close" id="close-login">×</button>
+        <h3>Masuk ke KE-Report</h3>
+        <form id="login-form">
+          <input type="email" id="login-email" placeholder="Email" required>
+          <input type="password" id="login-pass" placeholder="Password" required>
+          <div class="modal-actions">
+            <button type="submit" class="btn primary">Masuk</button>
+            <button type="button" id="btn-create-account" class="btn ghost">Buat Akun</button>
+          </div>
+        </form>
+        <div class="modal-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-login" class="modal hidden">
+  <div class="modal-panel">
+    <button id="close-login" class="modal-close">&times;</button>
+    <h2>Masuk ke KE-Report</h2>
+    <form id="login-form">
+      <div class="form-row">
+        <label>Email</label>
+        <input type="email" id="login-email" required />
+      </div>
+      <div class="form-row">
+        <label>Password</label>
+        <input type="password" id="login-password" required />
+      </div>
+      <div class="modal-actions">
+        <button type="submit" class="btn primary">Masuk</button>
+        <button type="button" class="btn outline" id="btn-create-account">Buat Akun</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
